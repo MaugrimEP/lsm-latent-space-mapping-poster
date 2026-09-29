@@ -1,0 +1,319 @@
+% Unofficial Yale Poster template.
+% A fork of the UMich template https://www.overleaf.com/latex/templates/university-of-michigan-umich-poster-template/xpnqzzxwbjzc
+% which is fork of the MSU template https://www.overleaf.com/latex/templates/an-unofficial-poster-template-for-michigan-state-university/wnymbgpxnnwd
+% which is a fork of https://www.overleaf.com/latex/templates/an-unofficial-poster-template-for-new-york-university/krgqtqmzdqhg
+% which is a fork of https://github.com/anishathalye/gemini
+% also refer to https://github.com/k4rtik/uchicago-poster
+
+
+
+\documentclass[final]{beamer}
+
+% ====================
+% Packages
+% ====================
+
+\usepackage[T1]{fontenc}
+\ifLuaTeX
+  \usepackage[utf8]{luainputenc}
+\fi
+\usepackage{lmodern}
+\usepackage{standalone}
+\usepackage[numbers]{natbib}
+\usepackage[size=custom, width=122,height=91, scale=1.2]{beamerposter}
+\usetheme{gemini}
+\usecolortheme{mit}
+\usepackage{adjustbox}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning, shapes.geometric, shapes.arrows}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{anyfontsize}
+\usepackage{xcolor}
+\definecolor{mygreen}{RGB}{0, 200, 0}
+
+% ====================
+% Lengths
+% ====================
+
+% If you have N columns, choose \sepwidth and \colwidth such that
+% (N+1)*\sepwidth + N*\colwidth = \paperwidth
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.025\paperwidth}
+\setlength{\colwidth}{0.3\paperwidth}
+
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+\newcommand{\model}{LSM\xspace} % 
+\newcommand{\toy}{synthetic image translation\xspace}
+\newcommand{\Toy}{Synthetic image translation\xspace}
+\newcommand{\TOY}{Synthetic Image Translation\xspace}
+\newcommand{\toyS}{SIT\xspace}
+\newcommand{\sarcoS}{SSS\xspace}
+\newcommand{\faceS}{300-W\xspace}
+\newcommand{\px}{p(x)}
+\newcommand{\py}{p(y)}
+\newcommand{\pxy}{p(x,y)}
+\newcommand{\ptx}{p(\tilde x)}
+\newcommand{\pty}{p(\tilde y)}
+\newcommand{\ptxy}{p(\tilde x,\tilde y)}
+\newcommand{\dcy}{DC_{\tilde y}}
+\newcommand{\dcx}{DC_{\tilde x}}
+\newcommand{\Lxy}{L_{\tilde x \rightarrow \tilde y}}
+\newcommand{\Lyx}{L_{\tilde y \rightarrow \tilde x}}
+\newcommand{\Lxyx}{L_{\tilde y \rightarrow \tilde x}}
+\newcommand{\lossdist}{\mathcal{L}_{Dist_{\tilde y}}}
+\newcommand{\lossconf}{\mathcal{L}_{Conf_{\tilde y}}}
+\newcommand{\lossdistx}{\mathcal{L}_{Dist_{\tilde x}}}
+\newcommand{\lossconfx}{\mathcal{L}_{Conf_{\tilde x}}}
+\newcommand{\code}{
+\url{https://gitlab.insa-rouen.fr/tmayet/lsm-latent-space-mapping}
+%code will be made available
+}
+\newcommand{\figugu}{\figurename}
+\newcommand{\mycheckmark}{\textcolor{mygreen}{\fontsize{80}{80} \checkmark}}
+
+
+\newcommand{\insarouen}{INSA Rouen Normandie, LITIS UR 4108, F-76000}
+\newcommand{\univrouen}{Univ Rouen Normandie, LITIS UR 4108, F-76000}
+
+% ====================
+% Title
+% ====================
+
+\title{Domain Translation via Latent Space Mapping (LSM)}
+\author{Tsiry Mayet\inst{1} \and Simon Bernard\inst{2} \and Clement Chatelain\inst{1} \and Romain Herault\inst{1}}
+
+\institute[shortinst]{\inst{1} \insarouen \samelineand \inst{2} \univrouen}
+
+% ====================
+% Footer (optional)
+% ====================
+
+\footercontent{
+  %\href{https://github.com}{Github: https://github.com}
+  \hfill
+    IJCNN Conference 2023, Queensland Australia
+  \hfill
+%Poster Session \hfill
+ % \href{mailto:herbsteb@my.erau.edu}{}
+}
+% (can be left out to remove footer)
+
+% ====================
+% Logo (optional)
+% ====================
+
+% use this to include logos on the left and/or right side of the header:
+% Left: institution
+ \logoleft{
+   \centering
+  \begin{adjustbox}{valign=c}
+    \includegraphics[height=5cm]{logo_insa_short.png}
+  \end{adjustbox}
+  \quad  \quad % Add some horizontal space between the logos
+  \begin{adjustbox}{valign=c}
+    \includegraphics[height=7cm]{logo_llisa.png}
+  \end{adjustbox}
+ }
+ \logoright{
+ %\includegraphics[height=7cm]{logo_anr.png}
+ %\includegraphics[height=5cm]{logo_LITIS.png}
+ \centering
+  \begin{adjustbox}{valign=c}
+    \includegraphics[height=8cm]{logo_anr.png}
+  \end{adjustbox}
+  \quad  \quad % Add some horizontal space between the logos
+  \begin{adjustbox}{valign=c}
+    \includegraphics[height=4.5cm]{logo_LITIS.png}
+  \end{adjustbox}
+ }
+% Right: funding agencies and other affilations 
+%\logoright{\includegraphics[height=7cm]{logos/NSF.eps}}
+% ====================
+% Body
+% ====================
+
+\begin{document}
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+
+
+\begin{frame}[t]
+\begin{columns}[t]
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+  \begin{block}{Goal: Learning in a Semi-Supervised regime where supervision can came from Source or Target Domain}
+  We introduce LSM, a framework exploiting supervision in different contexts to \textbf{learn translation between structured domains}. Like previous existing domain translation methods, LSM exploits the manifold assumption to learn marginal and joint information. Unlike existing approaches, \textbf{LSM further regularizes each latent space using available domains by learning each dependency between pairs of domains}.
+
+    \begin{figure}
+      \centering
+        \includestandalone[width=0.75\textwidth]{3domains}
+      \caption{
+      Multiple domains with common information can be used to regularize the latent space of deep learning models. We can collect different datasets with common domains and information in order to obtain a semi-supervised setting and use marginal and joint distribution information to further regularize existing domain translation frameworks
+      }
+    \end{figure}
+
+  \end{block}
+
+  \begin{block}{Motivation: Semi-supervised data are cheaper to acquire than fully supervised data, and can even be generated}
+
+  \begin{itemize}
+      \item \textbf{Labeling data is a tedious task.} Experts in the field may be required, and the annotation protocol can be time-consuming (e.g. semantic segmentation of medical images, segmentation of road images~\cite{cordts2016cityscapes}),
+      \item \textbf{Data and supervision can be generated at a low cost~\cite{GTA,XCAT}},
+      \item \textbf{But the initial domain discrepancy in the domain representation space is important.} The solution is to \textbf{encode the data into a lower dimensional space while retaining common properties},
+      \item \textbf{LSM} learns such a representation and further regularizes the latent space by \textbf{leveraging intra-domain dependencies and inter-domain dependencies.} 
+  \end{itemize}
+
+  \end{block}
+
+    \begin{block}{LSM Framework Description}
+        \begin{figure}
+          \centering
+            \includestandalone[width=\textwidth]{LSM}
+          \caption{
+            LSM translation presented from the X domain to the Y domain
+          }
+        \end{figure}
+    \end{block}
+
+\end{column}
+
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+  %\begin{block}
+    Intra-Domain Dependencies Regularization
+    \begin{align}
+        \mathbb E_{\px} \mathcal L_{x \rightarrow x}(D_x \circ E_x(x), x) 
+        = \mathcal L_{x \rightarrow x}(\hat x, x)
+        \\
+        \mathbb E_{\py} \mathcal L_{y \rightarrow y}(D_y \circ E_y(y), y) =\mathcal L_{y \rightarrow y}(\hat y, y)
+    \end{align}
+
+    Inter-Domain Dependencies Regularization
+    \begin{align}
+        \label{loss:distance}
+        \mathbb E_{\ptxy} 
+        \lossdist(\tilde x,\tilde y)=d(\Lxy(\tilde x), \tilde y)
+    \end{align}
+    \begin{align}
+    \label{loss:critic}
+    \begin{split}
+        %\min_{\theta_{\dcy}}
+        \mathbb{E}_{\ptx, \pty}
+        \mathcal L_{\dcy}(\tilde x,\tilde y) = &
+        \text{BCE}(\dcy\circ \Lxy(\tilde x),0)  \\
+        & +\text{BCE}(\dcy(\tilde y), 1)
+    %\end{split}
+    %\end{align}
+    \\
+    %\begin{align}
+    %\begin{split}
+        \mathbb{E}_{\ptx, \pty}
+        \lossconf(\tilde x, \tilde y)
+        =& 
+        \text{BCE}(\dcy\circ \Lxy(\tilde x),\frac12)\\
+        &+
+        \text{BCE}(\dcy(\tilde y), \frac12)
+    \end{split}
+    \end{align}
+
+    Final Loss
+
+    \begin{align}
+    \begin{split}
+        & \mathcal{L}_{Final}=
+        \lambda_1 \mathcal L_{x \rightarrow x}
+        +\lambda_2 \mathcal L_{y \rightarrow y}
+        +\lambda_{3}^1 \mathcal L_{x \rightarrow y} 
+        +\lambda_{3}^2 \mathcal L_{y \rightarrow x} \\
+        & +\lambda_{4} (\lossdistx + \lossdist)
+        +\lambda_{5} (\lossconfx + \lossconf)
+    \end{split}
+    \end{align}
+
+  %\end{block}
+
+  \begin{block}{\mycheckmark Low Data Regime Semantic Segmentation}
+
+    \begin{figure}[tb]
+    \centering
+    \includegraphics[width=1\textwidth]{predicted_sarcopenia3.pdf}
+    \caption{
+    %Sarcopenia semantic segmentation sample, Ground-Truth, and Prediction are given different amounts of supervision. N\% of the dataset is supervised, while the 100-N\% remaining are equally divided into scan-only or segmentation-only samples
+
+    Low data regime semantic segmentation on a medical dataset for sarcopenia detection
+    }
+    \label{fig:sarcopenia_dataset}
+    \end{figure}
+
+    \begin{figure}[tb]
+    \centering
+    \includegraphics[width=0.9\textwidth]
+    {1Sarcopenia.pdf}
+    \caption{
+    Impact of the number of available pairs from the Sarcopenia dataset on the mIoU metric (higher is better). 
+    %Areas around LSM line represent the standard deviation (5 trained models for each baseline).
+    LSM is compared to IODA~\cite{IODA}, SOP~\cite{SOP} two semi-supervised baselines, and with CycleGAN~\cite{cyclegan} an unsupervised baseline, and Pix2Pix~\cite{pix2pix} a supervised baseline
+    %We run multiple comparisons according to the percentage of supervised samples
+    }
+    \end{figure}
+
+
+    
+  \end{block}
+
+
+\end{column}
+
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+  \begin{block}{\mycheckmark Low Data Regime Facial Landmark Detection}
+
+    \begin{figure}[tb]
+    \centering
+    \includegraphics[width=0.7\textwidth]{face_small.pdf}
+    \caption{
+    Low data regime facial landmark detection on the 300-W\cite{Face_dataset_1, Face_dataset_2} dataset.
+    NRMSE is respectively 9.53e-2, 1.17e-1 and 1.88e-1 for N=100\%, N=40\% and N=10\% on average for the 300-W dataset
+    }
+    \end{figure}
+
+  \end{block}
+
+    \begin{block}{\mycheckmark Training Time On Pair With Others Baselines}
+    \begin{figure}[tb]
+    \centering
+        \includegraphics[width=0.75\textwidth]{epoch_concat.pdf}
+        \caption{
+        Indices of the best epoch per model and per dataset using the fully labeled dataset ($N=100$). %LSM does not require substantially more training epochs than other baselines. 
+        SIT is a synthetic image translation dataset, 300-W is a facial landmark detection dataset, and SSS is a semantic segmentation dataset for sarcopenia detection}
+    \end{figure}
+    \end{block}
+
+  \begin{block}{References}
+    \footnotesize{
+        \bibliographystyle{aasjournal}
+        \bibliography{references}
+    }
+
+  \end{block}
+  
+  \begin{block}{Acknowledgements}
+      This work was financially supported by the ANR Labcom Lisa ANR-20-LCV1-0009. We also thank our colleagues at CRIANN, who provided us with the computation resources necessary for our experiments.
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+\end{columns}
+\end{frame}
+
+\end{document}

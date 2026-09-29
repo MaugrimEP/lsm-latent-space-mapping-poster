@@ -1,0 +1,24 @@
+\documentclass[tikz]{standalone}
+\usetikzlibrary{positioning}
+\begin{document}
+\begin{tikzpicture}
+    \tikzstyle{every node}=[font=\large]
+
+  \coordinate[] (a) at (0,0);
+  \coordinate[right=20mm of a] (b);
+  \coordinate[above=10mm of b] (c);
+  
+  \path[rotate=-60,draw=cyan,fill=cyan!50,opacity=0.5]  (a) ellipse (8mm and 15mm);
+  \path[rotate=70,draw=magenta,fill=magenta!50,opacity=0.5]  (b) ellipse (7mm and 15mm);
+  \path[rotate=-75,draw=yellow!75!black,fill=yellow!50,opacity=0.5] (c) ellipse (6mm and 18mm);
+  
+  \node at (a) {\tiny $D_1$};
+  \node at (b) {\tiny $D_2$};
+  \node at (c) {\tiny $D_3$};
+
+\def\scaleI{0.4}
+\node[inner sep=0pt] (rgb) at (-1.5,-0.75) {\includegraphics[scale=\scaleI]{rgb.png}};
+\node[inner sep=0pt] (lidar) at (3.5,2) {\includegraphics[scale=\scaleI]{lidar.png}};
+\node[inner sep=0pt] (seg) at (3.5,-0.75) {\includegraphics[scale=\scaleI]{seg.png}};
+\end{tikzpicture}
+\end{document}

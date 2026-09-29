@@ -1,0 +1,53 @@
+\documentclass[tikz]{standalone}
+\usetikzlibrary{positioning, shapes.geometric, shapes.arrows}
+\begin{document}
+\fontsize{13}{15.4}\selectfont % Specify the desired font size
+\begin{tikzpicture}
+%\tikzstyle{every node}=[font=\large]
+  
+\node[rectangle,rounded corners=1mm, minimum width=15mm, draw=yellow!50!black, fill=yellow!50!white] (xt) at (0,0) {$\tilde{x}$};
+\node[rectangle,rounded corners=1mm,minimum width=30mm, minimum height= 6mm, draw=green!50!black, fill=green!25!white, below= 15mm of xt] (x) {$x$};
+\node[rectangle,rounded corners=1mm,minimum width=30mm, minimum height= 6mm, draw=green!50!black, fill=green!25!white, above= 15mm of xt] (xe) {$\hat{x}$};
+
+
+\node[rectangle,rounded corners=1mm, minimum width=15mm, draw=yellow!50!black, fill=yellow!50!white, right = 50mm of xt] (yt) {$\tilde{y}$};
+\node[rectangle,rounded corners=1mm,minimum width=30mm, minimum height= 6mm, draw=green!50!black, fill=green!25!white, below= 15mm of yt] (y) {$y$};
+\node[rectangle,rounded corners=1mm,minimum width=30mm, minimum height= 6mm, draw=green!50!black, fill=green!25!white, above= 15mm of yt] (ye) {$\hat{y}$};
+
+\path (xt.east)--(yt.west) node[pos=0.5,single arrow, draw=cyan, fill=cyan!25!white, minimum height=45mm] (lxy) {$L_{\tilde{x}\rightarrow\tilde{y}}$};
+
+\coordinate[above=1mm of x.north] (xn);
+\coordinate[below=1mm of xt.south] (xts);
+
+\draw[draw=cyan, fill=cyan!25!white, rounded corners=1mm] (x.west|-xn)--(x.east|-xn)--(xt.east|-xts)--(xt.west|-xts)--cycle;
+\path (x) -- (xt) node[pos=0.5] (ex) {$E_x$};
+
+\draw[draw=cyan, fill=cyan!25!white, rounded corners=1mm] (y.west|-xn)--(y.east|-xn)--(yt.east|-xts)--(yt.west|-xts)--cycle;
+\path (y) -- (yt) node[pos=0.5] (ey) {$E_y$};
+
+\coordinate[above=1mm of xt.north] (xtn);
+\coordinate[below=1mm of xe.south] (xes);
+
+\draw[draw=cyan, fill=cyan!25!white, rounded corners=1mm] (xe.west|-xes)--(xe.east|-xes)--(xt.east|-xtn)--(xt.west|-xtn)--cycle;
+\path (xt) -- (xe) node[pos=0.5] (ex) {$D_x$};
+
+\draw[draw=cyan, fill=cyan!25!white, rounded corners=1mm] (ye.west|-xes)--(ye.east|-xes)--(yt.east|-xtn)--(yt.west|-xtn)--cycle;
+\path (yt) -- (ye) node[pos=0.5] (ey) {$D_y$};
+
+%%%-----
+
+\node[rectangle,rounded corners=1mm,minimum width=10mm, minimum height=15mm, draw=green!50!black, fill=green!25!white, right=50mm of yt] (disout) {$0/1$};
+
+\path (yt)--(disout)--+(-30mm,00)coordinate(disin) {};
+
+\node[rectangle,rounded corners=1mm,minimum width=15mm, minimum height=10mm, draw=yellow!50!black, fill=yellow!50!white, below=1mm of disin] (disinlxy) {$L_{\tilde{x}\rightarrow\tilde{y}}(\tilde{x})$};
+\node[rectangle,rounded corners=1mm,minimum width=15mm, minimum height=10mm, draw=yellow!50!black, fill=yellow!50!white, above=1mm of disin] (disiney) {$E_y(y)$};
+
+\coordinate[right=3mm of disiney.east] (disine);
+\coordinate[left=1mm of disout.west] (disoutw);
+
+\draw[draw=magenta, fill=magenta!25!white, rounded corners=1mm] (disine|-disinlxy.south)--(disine|-disiney.north)--(disoutw|-disout.north)--(disoutw|-disout.south)--cycle;
+\path (disin-|disiney.east) -- (disout.west) node[pos=0.5] (ey) {$DC_{\tilde{y}}$};
+
+\end{tikzpicture}
+\end{document}
